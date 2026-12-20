@@ -3022,7 +3022,7 @@ function getAccessList(GoHome) {
                     if (GoHome == true) {
                         if (FirstPageUrl == 1)
                             window.location.href = localStorage.getItem("urlIndex");
-                            //window.location.href = localStorage.getItem("urlDashbord");
+                        //window.location.href = localStorage.getItem("urlDashbord");
                         else
                             window.location.href = localStorage.getItem("urlIndex");
                     }
@@ -4419,13 +4419,15 @@ function CreateTableColumn(data) {
 }*/
 
 function SetColumn(code, indexId, data, mode) {
+    code = code.toUpperCase();
+
     var index = -1;
     var name = '';
     var user = '';
     for (i = 0; i < data.length; i++) {
         item = data[i];
         user = item.UserCode;
-        if (item.Code == code && item.Name != "") {
+        if (item.Code.toUpperCase() == code && item.Name != "") {
             index = i;
         }
     }
@@ -4433,137 +4435,137 @@ function SetColumn(code, indexId, data, mode) {
         counterColumn++;
         name = data[index].Name;
         visible = data[index].Visible;
-        findCode = code.search("Code");
+        findCode = code.search("Code".toUpperCase());
         if (user == "*Default*" &&
             (
-                (code.lastIndexOf("Code") > 0 && code != "AccCode" && code != "AccFullCode") ||
-                code.lastIndexOf("LtnCode") > 0 ||
-                code.lastIndexOf("Amount2") > 0 ||
-                code.lastIndexOf("Amount3") > 0 ||
-                code.lastIndexOf("UnitPrice2") > 0 ||
-                code.lastIndexOf("UnitPrice3") > 0 ||
+                (code.lastIndexOf("Code".toUpperCase()) > 0 && code != "AccCode".toUpperCase() && code != "AccFullCode".toUpperCase()) ||
+                code.lastIndexOf("LtnCode".toUpperCase()) > 0 ||
+                code.lastIndexOf("Amount2".toUpperCase()) > 0 ||
+                code.lastIndexOf("Amount3".toUpperCase()) > 0 ||
+                code.lastIndexOf("UnitPrice2".toUpperCase()) > 0 ||
+                code.lastIndexOf("UnitPrice3".toUpperCase()) > 0 ||
 
-                code.lastIndexOf("UnitName2") > 0 ||
-                code.lastIndexOf("UnitName3") > 0 ||
+                code.lastIndexOf("UnitName2".toUpperCase()) > 0 ||
+                code.lastIndexOf("UnitName3".toUpperCase()) > 0 ||
 
-                code == "iAddMin1" ||
-                code == "iAddMin2" ||
-                code == "iAddMin3" ||
+                code == "iAddMin1".toUpperCase() ||
+                code == "iAddMin2".toUpperCase() ||
+                code == "iAddMin3".toUpperCase() ||
 
-                code == "DimX" ||
-                code == "DimY" ||
-                code == "DimZ" ||
+                code == "DimX".toUpperCase() ||
+                code == "DimY".toUpperCase() ||
+                code == "DimZ".toUpperCase() ||
 
-                code == "Amount" ||
-                code == "Amount2" ||
-                code == "Amount3" ||
+                code == "Amount".toUpperCase() ||
+                code == "Amount2".toUpperCase() ||
+                code == "Amount3".toUpperCase() ||
 
-                code == "UnitPrice2" ||
-                code == "UnitPrice3" ||
+                code == "UnitPrice2".toUpperCase() ||
+                code == "UnitPrice3".toUpperCase() ||
 
-                code == "CheckRadif" ||
-                code == "CheckComm" ||
-                code == "CheckVosoolDate" ||
+                code == "CheckRadif".toUpperCase() ||
+                code == "CheckComm".toUpperCase() ||
+                code == "CheckVosoolDate".toUpperCase() ||
 
-                code == "ThvlRegion" ||
-                code == "ThvlOstan" ||
-                code == "ThvlShahrestan" ||
-                code == "ThvlCity" ||
-                code == "ThvlStreet" ||
-                code == "ThvlAlley" ||
-                code == "ThvlPlack" ||
-                code == "ThvlZipCode" ||
-                code == "ThvlTel" ||
-                code == "ThvlMobile" ||
-                code == "ThvlFax" ||
-                code == "ThvlEMail" ||
-                code == "ThvlAddress" ||
-                code == "ThvlMelliCode" ||
-                code == "ThvlEcoCode" ||
+                code == "ThvlRegion".toUpperCase() ||
+                code == "ThvlOstan".toUpperCase() ||
+                code == "ThvlShahrestan".toUpperCase() ||
+                code == "ThvlCity".toUpperCase() ||
+                code == "ThvlStreet".toUpperCase() ||
+                code == "ThvlAlley".toUpperCase() ||
+                code == "ThvlPlack".toUpperCase() ||
+                code == "ThvlZipCode".toUpperCase() ||
+                code == "ThvlTel".toUpperCase() ||
+                code == "ThvlMobile".toUpperCase() ||
+                code == "ThvlFax".toUpperCase() ||
+                code == "ThvlEMail".toUpperCase() ||
+                code == "ThvlAddress".toUpperCase() ||
+                code == "ThvlMelliCode".toUpperCase() ||
+                code == "ThvlEcoCode".toUpperCase() ||
 
-                code == "CustEcoCode" ||
-                code == "CustMelliCode" ||
-                code == "CustTel" ||
-                code == "CustFax" ||
-                code == "CustMobile" ||
-                code == "CustEmail" ||
-                code == "CustCity" ||
-                code == "CustStreet" ||
-                code == "CustAlley" ||
-                code == "CustPlack" ||
-                code == "CustZipCode" ||
-                code == "CustAddress" ||
-                code == "CustOstan" ||
-                code == "CustShahrestan" ||
-                code == "CustRegion" ||
-                code == "ArzName" ||
-                code == "ArzRate" ||
-                code == "ArzValue" ||
-                (code == "ToUserName" && mode == "ErjDocB_Last_D") ||
-                (code == "FromUserName" && mode == "ErjDocB_Last_E") ||
-                code == "Shobe" ||
-                code == "Jari" ||
-                code == "F01" ||
-                code == "F02" ||
-                code == "F03" ||
-                code == "F04" ||
-                code == "F05" ||
-                code == "F06" ||
-                code == "F07" ||
-                code == "F08" ||
-                code == "F09" ||
-                code == "F10" ||
-                code == "F11" ||
-                code == "F12" ||
-                code == "F13" ||
-                code == "F14" ||
-                code == "F15" ||
-                code == "F16" ||
-                code == "F17" ||
-                code == "F18" ||
-                code == "F19" ||
-                code == "F20" ||
+                code == "CustEcoCode".toUpperCase() ||
+                code == "CustMelliCode".toUpperCase() ||
+                code == "CustTel".toUpperCase() ||
+                code == "CustFax".toUpperCase() ||
+                code == "CustMobile".toUpperCase() ||
+                code == "CustEmail".toUpperCase() ||
+                code == "CustCity".toUpperCase() ||
+                code == "CustStreet".toUpperCase() ||
+                code == "CustAlley".toUpperCase() ||
+                code == "CustPlack".toUpperCase() ||
+                code == "CustZipCode".toUpperCase() ||
+                code == "CustAddress".toUpperCase() ||
+                code == "CustOstan".toUpperCase() ||
+                code == "CustShahrestan".toUpperCase() ||
+                code == "CustRegion".toUpperCase() ||
+                code == "ArzName".toUpperCase() ||
+                code == "ArzRate".toUpperCase() ||
+                code == "ArzValue".toUpperCase() ||
+                (code == "ToUserName".toUpperCase() && mode == "ErjDocB_Last_D") ||
+                (code == "FromUserName".toUpperCase() && mode == "ErjDocB_Last_E") ||
+                code == "Shobe.toUpperCase()" ||
+                code == "Jari".toUpperCase() ||
+                code == "F01".toUpperCase() ||
+                code == "F02".toUpperCase() ||
+                code == "F03".toUpperCase() ||
+                code == "F04".toUpperCase() ||
+                code == "F05".toUpperCase() ||
+                code == "F06".toUpperCase() ||
+                code == "F07".toUpperCase() ||
+                code == "F08".toUpperCase() ||
+                code == "F09".toUpperCase() ||
+                code == "F10".toUpperCase() ||
+                code == "F11".toUpperCase() ||
+                code == "F12".toUpperCase() ||
+                code == "F13".toUpperCase() ||
+                code == "F14".toUpperCase() ||
+                code == "F15".toUpperCase() ||
+                code == "F16".toUpperCase() ||
+                code == "F17".toUpperCase() ||
+                code == "F18".toUpperCase() ||
+                code == "F19".toUpperCase() ||
+                code == "F20".toUpperCase() ||
 
-                code == "CustF01" ||
-                code == "CustF02" ||
-                code == "CustF03" ||
-                code == "CustF04" ||
-                code == "CustF05" ||
-                code == "CustF06" ||
-                code == "CustF07" ||
-                code == "CustF08" ||
-                code == "CustF09" ||
-                code == "CustF10" ||
-                code == "CustF11" ||
-                code == "CustF12" ||
-                code == "CustF13" ||
-                code == "CustF14" ||
-                code == "CustF15" ||
-                code == "CustF16" ||
-                code == "CustF17" ||
-                code == "CustF18" ||
-                code == "CustF19" ||
-                code == "CustF20" ||
+                code == "CustF01".toUpperCase() ||
+                code == "CustF02".toUpperCase() ||
+                code == "CustF03".toUpperCase() ||
+                code == "CustF04".toUpperCase() ||
+                code == "CustF05".toUpperCase() ||
+                code == "CustF06".toUpperCase() ||
+                code == "CustF07".toUpperCase() ||
+                code == "CustF08".toUpperCase() ||
+                code == "CustF09".toUpperCase() ||
+                code == "CustF10".toUpperCase() ||
+                code == "CustF11".toUpperCase() ||
+                code == "CustF12".toUpperCase() ||
+                code == "CustF13".toUpperCase() ||
+                code == "CustF14".toUpperCase() ||
+                code == "CustF15".toUpperCase() ||
+                code == "CustF16".toUpperCase() ||
+                code == "CustF17".toUpperCase() ||
+                code == "CustF18".toUpperCase() ||
+                code == "CustF19".toUpperCase() ||
+                code == "CustF20".toUpperCase() ||
 
-                code == "KalaF01" ||
-                code == "KalaF02" ||
-                code == "KalaF03" ||
-                code == "KalaF04" ||
-                code == "KalaF05" ||
-                code == "KalaF06" ||
-                code == "KalaF07" ||
-                code == "KalaF08" ||
-                code == "KalaF09" ||
-                code == "KalaF10" ||
-                code == "KalaF11" ||
-                code == "KalaF12" ||
-                code == "KalaF13" ||
-                code == "KalaF14" ||
-                code == "KalaF15" ||
-                code == "KalaF16" ||
-                code == "KalaF17" ||
-                code == "KalaF18" ||
-                code == "KalaF19" ||
+                code == "KalaF01".toUpperCase() ||
+                code == "KalaF02".toUpperCase() ||
+                code == "KalaF03".toUpperCase() ||
+                code == "KalaF04".toUpperCase() ||
+                code == "KalaF05".toUpperCase() ||
+                code == "KalaF06".toUpperCase() ||
+                code == "KalaF07".toUpperCase() ||
+                code == "KalaF08".toUpperCase() ||
+                code == "KalaF09".toUpperCase() ||
+                code == "KalaF10".toUpperCase() ||
+                code == "KalaF11".toUpperCase() ||
+                code == "KalaF12".toUpperCase() ||
+                code == "KalaF13".toUpperCase() ||
+                code == "KalaF14".toUpperCase() ||
+                code == "KalaF15".toUpperCase() ||
+                code == "KalaF16".toUpperCase() ||
+                code == "KalaF17".toUpperCase() ||
+                code == "KalaF18".toUpperCase() ||
+                code == "KalaF19".toUpperCase() ||
                 code == "KalaF20"
             )
         ) {

@@ -12,10 +12,9 @@
     var LoginUri; // 
     var LoginTestUri;
 
-    //var serverAccount = 'http://192.168.0.106:902/api/';
-    var serverAccount = 'http://localhost:902/api/';
+    var serverAccount = 'https://apilogin.karbord.local/api/';
+    //var serverAccount = 'https://apilogin.karbordcomputerapp.ir/api/';
 
-    //var serverAccount = 'http://185.208.174.64:902/api/';
 
 
 

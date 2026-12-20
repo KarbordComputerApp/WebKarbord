@@ -5,6 +5,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>کاربرد کامپیوتر</title>
+    <script>
+        if (window.location.protocol === "http:" &&
+            window.location.hostname === "karbordcomputerapp.ir") {
+            window.location.replace(
+                "https://karbordcomputerapp.ir" +
+                window.location.pathname +
+                window.location.search +
+                window.location.hash
+            );
+        }
+    </script>
     <link rel="icon" href="~/Content/new/img/loading.png" type="image/x-icon" />
     <link href="~/Content/new/css/bootstrap.css" rel="stylesheet" />
     <link href="~/Content/new/css/materialize.min.css" rel="stylesheet" />

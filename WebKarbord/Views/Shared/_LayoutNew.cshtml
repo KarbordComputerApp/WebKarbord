@@ -5,6 +5,17 @@
     <meta http-equiv="PRAGMA" content="NO-CACHE">
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title id="titlePage">@ViewBag.Title</title>
+    <script>
+        if (window.location.protocol === "http:" &&
+            window.location.hostname === "karbordcomputerapp.ir") {
+            window.location.replace(
+                "https://karbordcomputerapp.ir" +
+                window.location.pathname +
+                window.location.search +
+                window.location.hash
+            );
+        }
+    </script>
     <link rel="icon" href="~/Content/new/img/loading.png" type="image/x-icon" />
 
     <link href="~/Content/css/gridstack.min.css" rel="stylesheet" />
@@ -292,7 +303,7 @@
                             <span id="titleVerNumber" style="padding-right:5px">@(WebKarbord.Controllers.Unit.UnitPublic.titleVerNumber)</span>
                             <br />
                             <!--<span id="titleVer">ورژن سرویس : 521</span>-->
-                            <span id="titleVer" data-bind="text:translate('ورژن سرویس')"></span><span data-bind="text:' : ' +    '1044'"> </span>
+                            <span id="titleVer" data-bind="text:translate('ورژن سرویس')"></span><span data-bind="text:' : ' +    '1045'"> </span>
                             <span id="titleVerNumber" style="padding-right:5px"></span>
                             <br />
                             <!--<span data-bind="text:translate('ورژن دی ال ال') + ' : '"></span>
